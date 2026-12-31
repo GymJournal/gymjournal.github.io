@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymJournal | The offline workout diary for iPhone</title>
+<meta name="description" content="Keep a workout diary on your iPhone. Log exercises, compare sets and look back through your calendar, even offline.">
+<link rel="icon" href="barbell.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<main>
+<header><img src="barbell.svg" width="34" alt=""> GymJournal Home Page <span aria-hidden="true">▣</span></header>
+<nav aria-label="Page sections"><a href="#journal">Sample journal</a> | <a href="#features">Features</a> | <a href="#faq">FAQ</a></nav>
+<div class="page">
+<section class="hero">
+<img src="barbell.svg" alt="" width="144">
+<div><h1>GymJournal</h1>
+<strong>YOUR WORKOUT DIARY FOR iPHONE</strong></div>
+</section>
+<p class="intro">What did you lift last Tuesday? Keep your workouts on your iPhone and look up your last set before you start the next one.</p>
+<hr>
+<div class="columns">
+<section id="journal">
+<h2>Sample journal</h2>
+<div class="paper">
+<div class="date"><button type="button" aria-label="Previous sample workout" hidden>◀</button><strong id="day">Fri, Oct 15, 1999</strong><button type="button" aria-label="Next sample workout" hidden>▶</button></div>
+<div aria-live="polite" id="entry">
+<h3>Upper body</h3>
+<div>6:00 PM – 6:40 PM</div>
+<table aria-label="Example workout in pounds">
+<thead><tr><th>Exercise</th><th>lb</th><th>Reps</th></tr></thead>
+<tbody><tr><td>Bench press</td><td>135</td><td>8</td></tr><tr><td>Dumbbell row</td><td>45</td><td>10</td></tr><tr><td>Push-up</td><td>—</td><td>15</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="features">
+<h2>Inside GymJournal</h2>
+<ul>
+<li><b>Log as you go.</b> Add an exercise now and fill in the numbers later. Weight and reps are optional.</li>
+<li><b>Check your history.</b> See previous sets as you train, or pick a day on the calendar.</li>
+<li><b>Make it yours.</b> Add your own exercises and switch between pounds and kilos.</li>
+<li><b>Train together.</b> Share a session with a GymJournal user so they can start their own copy.</li>
+</ul>
+</section>
+</div>
+<hr>
+<section id="faq">
+<h2>Frequently asked questions</h2>
+<details open><summary>Do I need an account?</summary><p>No. Your journal lives on your iPhone. You can log and review workouts offline.</p></details>
+<details><summary>Can I back up my workouts?</summary><p>Yes. Export a JSON backup from Settings and save it somewhere safe. Import it in GymJournal to restore your journal.</p></details>
+<details><summary>Where can I get the app?</summary><p>GymJournal is in development for iPhone running iOS 26 or later. A public download isn’t available here yet.</p></details>
+</section>
+<footer><div class="badge"><b>100%</b> OFFLINE LOGGING</div><a href="#top">Back to top ↑</a></footer>
+</div>
+<div class="status"><span>✓ Done</span><span>GymJournal • iOS 26+</span></div>
+</main>
+<script>
+const entries = [
+  ['Mon, Oct 11, 1999','Leg day','7:15 AM – 8:00 AM',['Squat',155,6],['Leg press',225,10],['Calf raise',70,12]],
+  ['Wed, Oct 13, 1999','Back & arms','5:30 PM – 6:05 PM',['Pull-up','—',6],['Cable row',90,10],['Biceps curl',25,8]],
+  ['Fri, Oct 15, 1999','Upper body','6:00 PM – 6:40 PM',['Bench press',135,8],['Dumbbell row',45,10],['Push-up','—',15]]
+];
+let current = entries.length - 1;
+document.querySelectorAll('.date button').forEach((button, i) => {
+  button.hidden = false;
+  button.onclick = () => {
+    current = (current + (i ? 1 : -1) + entries.length) % entries.length;
+    const [day, title, time, ...rows] = entries[current];
+    document.querySelector('#day').textContent = day;
+    document.querySelector('#entry h3').textContent = title;
+    document.querySelector('#entry div').textContent = time;
+    document.querySelectorAll('tbody td').forEach((cell, n) => cell.textContent = rows[Math.floor(n / 3)][n % 3]);
+  };
+});
+</script>
+</body>
+</html>
